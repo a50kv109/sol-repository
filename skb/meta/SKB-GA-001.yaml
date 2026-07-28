@@ -1,0 +1,12 @@
+id: "SKB-GA-001"
+type: "MetaSKB"
+title: "Grammar of Analysis"
+layer: 8
+status: "Canonical"
+queryKey: "grammar-analysis"
+description: "Defines the semantic grammar for structuring SOL tasks."
+facets:
+  - id: "facet-1-definition"
+    content: "The formal rules mapping natural language intent to O7 primitives."
+  - id: "facet-9-ai"
+    content: "Use to parse arbitrary requests into valid execution sequences."

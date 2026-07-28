@@ -1,0 +1,16 @@
+id: "SKB-DISSIPATE-001"
+type: "PrimitiveSKB"
+title: "DISSIPATE Primitive Canonical Knowledge Block"
+layer: 4
+status: "Canonical"
+queryKey: "dissipate-sink"
+description: "Defines the energy and context sink primitive."
+facets:
+  - id: "facet-1-definition"
+    content: "A mechanism to actively release excess energy or context."
+  - id: "facet-2-invariant"
+    content: "DISSIPATE cannot generate new STATE."
+  - id: "facet-9-ai"
+    content: "Use to prevent context overflow or resource exhaustion."
+  - id: "facet-10-human"
+    content: "Analogous to garbage collection or physical heat sinks."

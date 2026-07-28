@@ -1,0 +1,16 @@
+id: "SKB-FLOW-001"
+type: "PrimitiveSKB"
+title: "FLOW Primitive Canonical Knowledge Block"
+layer: 4
+status: "Canonical"
+queryKey: "flow-propagation"
+description: "Defines the propagation and transformation primitive."
+facets:
+  - id: "facet-1-definition"
+    content: "The continuous movement or transformation of state from a SOURCE."
+  - id: "facet-2-invariant"
+    content: "FLOW requires an active SOURCE and must be restricted by a CONSTRAINT."
+  - id: "facet-9-ai"
+    content: "Never execute FLOW without a bounded context."
+  - id: "facet-10-human"
+    content: "Analogous to data processing pipelines or electrical currents."

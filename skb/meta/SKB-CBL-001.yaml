@@ -1,0 +1,12 @@
+id: "SKB-CBL-001"
+type: "MetaSKB"
+title: "Context Before Logic (CBL) Constraints"
+layer: 8
+status: "Canonical"
+queryKey: "cbl-constraints"
+description: "Defines the core CBL operational rule."
+facets:
+  - id: "facet-1-definition"
+    content: "Logic cannot execute without a pre-defined and validated context."
+  - id: "facet-9-ai"
+    content: "Verify IsBounded=True before calling any transformation primitive."

@@ -1,0 +1,6 @@
+{
+  "nodes": ["SKB-SOURCE-001", "SKB-FLOW-001"],
+  "edges": [
+    {"from": "SKB-SOURCE-001", "to": "SKB-FLOW-001"}
+  ]
+}

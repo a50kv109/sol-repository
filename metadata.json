@@ -1,0 +1,6 @@
+{
+  "name": "SOL Engineering Platform V3",
+  "description": "Canonical Engineering Platform V3.0 — 10-Layer Engineering Repository Pattern (ERP).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

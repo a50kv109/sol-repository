@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^ADR-[0-9]{3}$" },
+    "title": { "type": "string" },
+    "status": { "type": "string", "enum": ["Proposed", "Accepted", "Rejected", "Deprecated"] },
+    "summary": { "type": "string" }
+  },
+  "required": ["id", "title", "status", "summary"]
+}

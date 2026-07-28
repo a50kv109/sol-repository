@@ -1,0 +1,62 @@
+{
+  "name": "CONSTRAINT",
+  "dhatu": "√niyama",
+  "urn": "urn:sol:primitive:constraint:v1",
+  "purpose": "Ограничивает степени свободы системы, накладывает физические инварианты, допущения и пороговые ограничения.",
+  "canonicalDef": "Математическое или логическое ограничение допустимого пространства состояний (Degree-of-Freedom Reduction).",
+  "engineeringMeaning": "Предотвращает выход переменных за рабочие диапазоны, задает геометрические допуски, типы данных и контракты безопасности.",
+  "invariants": [
+    "Vol(FeasibleSpace) <= Vol(SystemSpace)",
+    "Не может быть удален во время активной фазы TRANSFORM",
+    "Нарушение триггерит ERR_CONSTRAINT_VIOLATION"
+  ],
+  "constraints": [
+    "Множество допустимых состояний не должно быть пустым (Empty Set Fault)",
+    "Должен проверяться службой ValidationGatekeeperService"
+  ],
+  "agentRecipes": [
+    {
+      "goal": "Apply Kinematic / Logic Boundary Constraint",
+      "steps": [
+        "1. Retrieve target payload variables from SOURCE.",
+        "2. Define upper and lower invariant thresholds (e.g., T <= 85.0 C).",
+        "3. Attach exception boundary handler (ERR_CONSTRAINT_VIOLATION).",
+        "4. Enforce constraint checking prior to executing FLOW propagation."
+      ]
+    }
+  ],
+  "relationships": {
+    "restricts": ["FLOW", "TRANSFORM"],
+    "verifiedBy": ["COMPARE", "VALIDATE"]
+  },
+  "examples": [],
+  "agentPromptSnippet": "Apply 'CONSTRAINT' to bound system behavior, enforce safety contracts, and validate invariants prior to execution.",
+  "retrievalContract": {
+    "aliases": ["Boundary Condition", "Invariant Rule", "Degree of Freedom Reduction", "Safety Gate"],
+    "intentKeywords": ["constraint", "limit", "bound", "invariant", "rule", "threshold", "safety", "tolerance"],
+    "typicalQuestions": [
+      "How to restrict degrees of freedom?",
+      "What is CONSTRAINT primitive?",
+      "How to define physical or logical limits?",
+      "How to prevent state space explosion?"
+    ],
+    "outputFormat": "Assertion Contract with Error Boundary Specification",
+    "requiredContext": "Requires active BOUND context (CBL Step 0)",
+    "forbiddenAssumptions": [
+      "Never allow empty feasible state space (Empty Set Fault)",
+      "Never remove active constraints during dynamic TRANSFORM execution",
+      "Never treat CONSTRAINT as a dynamic flow"
+    ]
+  },
+  "reusablePatterns": [
+    "Kinematic Degree-of-Freedom Reduction",
+    "Type Safety & Memory Lock Pattern",
+    "LLM Context Boundary Enforcement"
+  ],
+  "implementationRefs": [
+    "validation_service.py::ConstraintGatekeeper",
+    "sol_types.hpp::InvariantCheck"
+  ],
+  "relatedADR": "ADR-001 (CBL), ADR-002 (ABAS)",
+  "relatedSKB": "SKB-CONSTRAINT-001"
+}

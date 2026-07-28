@@ -1,0 +1,16 @@
+id: "SKB-CONSTRAINT-001"
+type: "PrimitiveSKB"
+title: "CONSTRAINT Primitive Canonical Knowledge Block"
+layer: 4
+status: "Canonical"
+queryKey: "constraint-restriction"
+description: "Defines the restriction and limitation primitive for all SOL operations."
+facets:
+  - id: "facet-1-definition"
+    content: "A boundary condition that limits or restricts FLOW."
+  - id: "facet-2-invariant"
+    content: "CONSTRAINT cannot produce FLOW, it can only restrict it."
+  - id: "facet-9-ai"
+    content: "Apply CONSTRAINT after SOURCE and before FLOW."
+  - id: "facet-10-human"
+    content: "Analogous to validation logic or physical barriers."

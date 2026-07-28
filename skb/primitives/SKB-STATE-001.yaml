@@ -1,0 +1,16 @@
+id: "SKB-STATE-001"
+type: "PrimitiveSKB"
+title: "STATE Primitive Canonical Knowledge Block"
+layer: 4
+status: "Canonical"
+queryKey: "state-snapshot"
+description: "Defines the discrete snapshot primitive."
+facets:
+  - id: "facet-1-definition"
+    content: "A discrete, immutable snapshot of the system at a specific time."
+  - id: "facet-2-invariant"
+    content: "STATE must be explicitly updated; it does not evolve continuously."
+  - id: "facet-9-ai"
+    content: "Log STATE after FLOW operations."
+  - id: "facet-10-human"
+    content: "Analogous to database records or application memory."

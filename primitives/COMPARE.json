@@ -1,0 +1,61 @@
+{
+  "name": "COMPARE",
+  "dhatu": "√pramāṇa",
+  "urn": "urn:sol:primitive:compare:v1",
+  "purpose": "Вычисляет чистое математическое или логическое расхождение (Δ) между фактическим состоянием и эталонным инвариантом.",
+  "canonicalDef": "Чистое вычисление дельты/расхождения без боковых эффектов или интерпретации значения.",
+  "engineeringMeaning": "Сравнение метрик, модульное тестирование, вычисление Tensor Divergence Index (TDI) или расчет ошибок регулятора.",
+  "invariants": [
+    "Pure Non-Mutating (Checksum(Target) is unchanged)",
+    "Strictly dimensional alignment requirement",
+    "Delta = |Actual - Reference|"
+  ],
+  "constraints": [
+    "Не имеет права принимать решения (Decision logic belongs strictly to DECIDE)"
+  ],
+  "agentRecipes": [
+    {
+      "goal": "Compute Non-Mutating State Divergence (Delta)",
+      "steps": [
+        "1. Receive actual state from FLOW and reference invariant from CONSTRAINT.",
+        "2. Verify dimensional coordinate alignment (e.g., both in Celsius or RPM).",
+        "3. Compute Delta tuple = <Actual, Reference, Delta_Metric>.",
+        "4. Confirm target object checksum remains unchanged (Zero side-effects)."
+      ]
+    }
+  ],
+  "relationships": {
+    "evaluates": ["FLOW", "CONSTRAINT"],
+    "feedsTo": ["DECIDE", "VALIDATE"]
+  },
+  "examples": [],
+  "agentPromptSnippet": "Use 'COMPARE' to compute divergence metrics or test assertions. Remember: COMPARE never mutates state!",
+  "retrievalContract": {
+    "aliases": ["Metric Evaluator", "Delta Calculator", "Divergence Metric", "Assertion Test"],
+    "intentKeywords": ["compare", "delta", "divergence", "evaluate", "metric", "test", "diff", "tdi"],
+    "typicalQuestions": [
+      "How to measure divergence between actual and reference?",
+      "What is COMPARE primitive?",
+      "Does COMPARE mutate state?",
+      "How to compute Tensor Divergence Index?"
+    ],
+    "outputFormat": "Non-mutating Delta Tuple <Target, Delta Metric>",
+    "requiredContext": "Requires common dimensional coordinate space between Actual and Reference",
+    "forbiddenAssumptions": [
+      "NEVER mutate target object state or checksum inside COMPARE",
+      "NEVER place branching decision logic inside COMPARE (belongs to DECIDE)",
+      "NEVER compare incompatible dimensional units"
+    ]
+  },
+  "reusablePatterns": [
+    "Tensor Divergence Index (TDI) Calculator",
+    "Pure Functional Diff Asserts",
+    "Non-Mutating Metric Evaluation"
+  ],
+  "implementationRefs": [
+    "evaluator_service.py::PureCompareEngine",
+    "sol_metrics.cpp::ComputeDelta"
+  ],
+  "relatedADR": "ADR-005 (Execution Episodes)",
+  "relatedSKB": "SKB-COMPARE-001"
+}

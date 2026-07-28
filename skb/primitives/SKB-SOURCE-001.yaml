@@ -1,0 +1,16 @@
+id: "SKB-SOURCE-001"
+type: "PrimitiveSKB"
+title: "SOURCE Primitive Canonical Knowledge Block"
+layer: 4
+status: "Canonical"
+queryKey: "source-boundary-intake"
+description: "Defines the boundary intake primitive for all SOL operations."
+facets:
+  - id: "facet-1-definition"
+    content: "The external boundary from which data or context enters the system."
+  - id: "facet-2-invariant"
+    content: "Must be declared and bounded before execution. (CBL Rule 1)"
+  - id: "facet-9-ai"
+    content: "Agents must invoke SOURCE prior to any FLOW."
+  - id: "facet-10-human"
+    content: "Analogous to an API endpoint or sensor input."

@@ -1,11 +1,20 @@
-<div align="center">
+# SOL Repository
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+The canonical SOL Repository (Version 1.0.0).
 
-  <h1>Built with AI Studio</h2>
+**Entry Point:** `docs/03_AI_AGENT_README.md`
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Overview
+This repository serves as an agent-readable knowledge base of engineering primitives and reusable construction blocks. It is not merely documentation; it is an executable machine for zero-hallucination Retrieval-Augmented Generation (RAG) and Function Calling targets.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Repository Structure
+- `/docs`: Canonical architectural specifications and onboarding.
+- `/primitives`: Atomic SOL Basis O7 constructor packages.
+- `/tasks`: Composite engineering scenario workflows.
+- `/skb`: Structured Knowledge Blocks for granular patterns.
+- `/adr`: Architectural Decision Records.
+- `/tests`: Agent Acceptance Test (AAT) Benchmark suite.
+- `/schemas`: Machine contracts for JSON payload validation.
 
-</div>
+## Governance
+All modifications require strict adherence to the invariants defined in the Canonical Documentation and validation against the AAT Benchmark.

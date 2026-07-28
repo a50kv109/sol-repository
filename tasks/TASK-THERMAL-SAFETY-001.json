@@ -1,0 +1,16 @@
+{
+  "id": "TASK-THERMAL-SAFETY-001",
+  "title": "Thermal & Cognitive Discharge Scenario",
+  "domain": "Equilibrium & Risk Mitigation",
+  "goal": "Monitor accumulated entropy/cognitive overload (C_load) and trigger controlled reset.",
+  "requiredPrimitives": ["SOURCE", "COMPARE", "DISSIPATE", "STATE"],
+  "executionOrder": "SOURCE -> COMPARE -> DISSIPATE -> STATE",
+  "inputPayload": "System Telemetry / Attention Buffer Metrics",
+  "outputSchema": "Stabilized State + Released Waste Metric",
+  "recipe": [
+    "Step 1 (SOURCE): Sample current system thermal debt or cognitive load.",
+    "Step 2 (COMPARE): Check if C_load >= 1.0 threshold.",
+    "Step 3 (DISSIPATE): Trigger context reset / cooling valve discharge.",
+    "Step 4 (STATE): Log equilibrium restoration event."
+  ]
+}

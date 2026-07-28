@@ -1,0 +1,16 @@
+id: "SKB-COMPARE-001"
+type: "PrimitiveSKB"
+title: "COMPARE Primitive Canonical Knowledge Block"
+layer: 4
+status: "Canonical"
+queryKey: "compare-evaluation"
+description: "Defines the non-mutating evaluation primitive."
+facets:
+  - id: "facet-1-definition"
+    content: "A non-mutating operation that evaluates two states or a state against a CONSTRAINT."
+  - id: "facet-2-invariant"
+    content: "COMPARE does not alter STATE."
+  - id: "facet-9-ai"
+    content: "Use for assertions and conditional routing checks."
+  - id: "facet-10-human"
+    content: "Analogous to unit tests or conditional IF statements."

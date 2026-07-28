@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": { "type": "string", "enum": ["PASSED", "WARN", "FAILED"] },
+    "overallScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "breakdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contractScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "cblScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "hallucinationScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "authorityScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "precisionScore": { "type": "integer", "minimum": 0, "maximum": 100 }
+      },
+      "required": ["contractScore", "cblScore", "hallucinationScore", "authorityScore", "precisionScore"]
+    },
+    "verdict": { "type": "string" },
+    "criteriaDetails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "criterion": { "type": "string" },
+          "passed": { "type": "boolean" }
+        },
+        "required": ["criterion", "passed"]
+      }
+    },
+    "penalties": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["status", "overallScore", "breakdown", "verdict", "criteriaDetails", "penalties"]
+}

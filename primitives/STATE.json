@@ -1,0 +1,61 @@
+{
+  "name": "STATE",
+  "dhatu": "√sthiti",
+  "urn": "urn:sol:primitive:state:v1",
+  "purpose": "Служит абсолютной терминальной точкой остановки контура, сохраняющей согласованное состояние в память.",
+  "canonicalDef": "Фиксация финального или промежуточного снимка системы (Snapshot / Terminal Stopping Boundary).",
+  "engineeringMeaning": "Запись в БД, фиксация канонического файла, остановка автомата состояний или сохранение чекпоинта.",
+  "invariants": [
+    "Terminal Stopping Boundary (Execution MUST halt unless re-BOUND)",
+    "State immutability upon persistence",
+    "Audit provenance hash generated on STATE commit"
+  ],
+  "constraints": [
+    "Запрещено продолжение мутаций в том же объекте после достижения точки STATE"
+  ],
+  "agentRecipes": [
+    {
+      "goal": "Commit Immutable System Snapshot & Terminate Episode",
+      "steps": [
+        "1. Receive validated output payload from COMPARE / VALIDATE.",
+        "2. Freeze object state and compute SHA-256 audit hash.",
+        "3. Persist immutable record to ObjectRegistry / Disk.",
+        "4. Halt operational episode execution."
+      ]
+    }
+  ],
+  "relationships": {
+    "locks": ["FLOW", "COMPARE"],
+    "committedTo": ["ObjectRegistryService"]
+  },
+  "examples": [],
+  "agentPromptSnippet": "Use 'STATE' as a terminal boundary to persist verified engineering results and emit audit hashes.",
+  "retrievalContract": {
+    "aliases": ["Terminal Boundary", "Snapshot Commit", "Stopping Point", "Checkpoint"],
+    "intentKeywords": ["state", "commit", "halt", "terminal", "persist", "checkpoint", "snapshot", "freeze"],
+    "typicalQuestions": [
+      "How to mark terminal stopping boundary?",
+      "What is STATE primitive?",
+      "When should execution halt?",
+      "How are audit hashes generated on state commit?"
+    ],
+    "outputFormat": "Immutable Snapshot UEO with Cryptographic Audit Hash",
+    "requiredContext": "Requires validated pipeline output prior to commit",
+    "forbiddenAssumptions": [
+      "Never continue object mutation after reaching STATE without re-BOUNDing",
+      "Never commit unvalidated transient register states to disk",
+      "Never bypass audit provenance hash generation upon STATE lock"
+    ]
+  },
+  "reusablePatterns": [
+    "Immutable State Checkpoint Pattern",
+    "Terminal Stop Boundary Guard",
+    "Audit Provenance Committer"
+  ],
+  "implementationRefs": [
+    "object_registry.py::CommitTerminalState",
+    "sol_state.rs::FreezeState"
+  ],
+  "relatedADR": "ADR-004 (Transaction-Level Audit), ADR-005 (Episode Disambiguation)",
+  "relatedSKB": "SKB-STATE-001"
+}

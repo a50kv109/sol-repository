@@ -1,0 +1,17 @@
+{
+  "id": "TASK-DYNAMIC-PIPELINE-001",
+  "title": "Dynamic Processing & Load Propagation Scenario",
+  "domain": "Data & Energy Transfer",
+  "goal": "Propagate causal load vectors through dynamic transformation sequence with payload conservation.",
+  "requiredPrimitives": ["SOURCE", "CONSTRAINT", "FLOW", "COMPARE", "STATE"],
+  "executionOrder": "SOURCE -> CONSTRAINT -> FLOW -> COMPARE -> STATE",
+  "inputPayload": "Driving Potential + Input Payload Tuple",
+  "outputSchema": "Transformed System State Delta + Provenance Hash",
+  "recipe": [
+    "Step 1 (SOURCE): Receive initial driving potential.",
+    "Step 2 (CONSTRAINT): Enforce degree-of-freedom restriction.",
+    "Step 3 (FLOW): Execute dynamic transformation pipeline.",
+    "Step 4 (COMPARE): Verify target vs actual checksum.",
+    "Step 5 (STATE): Commit immutable state checkpoint."
+  ]
+}

@@ -1,0 +1,12 @@
+id: "SKB-ABAS-001"
+type: "MetaSKB"
+title: "Agent-Based Analysis System (ABAS)"
+layer: 8
+status: "Canonical"
+queryKey: "abas-analyzer"
+description: "Defines the standard ABAS framework."
+facets:
+  - id: "facet-1-definition"
+    content: "A modular analysis framework for agents to evaluate system properties."
+  - id: "facet-9-ai"
+    content: "Select the appropriate ABAS module based on the task Retrieval Contract."

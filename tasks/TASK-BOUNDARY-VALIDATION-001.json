@@ -1,0 +1,16 @@
+{
+  "id": "TASK-BOUNDARY-VALIDATION-001",
+  "title": "Boundary & Constraint Validation Scenario",
+  "domain": "System Safety & Input Ingestion",
+  "goal": "Establish bounded input stream, enforce invariants, evaluate divergence, and persist state.",
+  "requiredPrimitives": ["SOURCE", "CONSTRAINT", "COMPARE", "STATE"],
+  "executionOrder": "SOURCE -> CONSTRAINT -> COMPARE -> STATE",
+  "inputPayload": "Raw External Sensor Stream / API Payload",
+  "outputSchema": "Validated Compliance Verdict + Audit Provenance Hash",
+  "recipe": [
+    "Step 1 (SOURCE): Isolate external input stream and define boundary protocol.",
+    "Step 2 (CONSTRAINT): Apply upper/lower invariant bounds and tolerance checks.",
+    "Step 3 (COMPARE): Compute Delta divergence |Actual - Threshold|.",
+    "Step 4 (STATE): Lock immutable compliance record and emit audit hash."
+  ]
+}

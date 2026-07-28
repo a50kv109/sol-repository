@@ -1,0 +1,62 @@
+{
+  "name": "FLOW",
+  "dhatu": "√pravāha",
+  "urn": "urn:sol:primitive:flow:v1",
+  "purpose": "Описывает активный конвейер трансформации, динамику передачи нагрузки, данных или энергии по причинно-следственному пути.",
+  "canonicalDef": "Динамическая передача состояния или энергии вдоль причинно-следственного вектора внутри допустимых границ.",
+  "engineeringMeaning": "Представляет собой исполнение функции, передачу крутящего момента, продвижение данных по конвейеру или движение жидкости.",
+  "invariants": [
+    "Conservation of Payload (Input - Dissipation = Output)",
+    "Выполняется строго внутри пространства, ограниченного CONSTRAINT",
+    "Требует активного потенциала (Driving Potential)"
+  ],
+  "constraints": [
+    "Запрещено создание безысходных замкнутых циклов без точки DISSIPATE или STATE"
+  ],
+  "agentRecipes": [
+    {
+      "goal": "Execute Dynamic Data / Load Propagation",
+      "steps": [
+        "1. Confirm valid SOURCE and active CONSTRAINT bounds.",
+        "2. Construct dynamic transform pipeline (State_t -> State_t+1).",
+        "3. Check payload conservation equation at each stage.",
+        "4. Route transformed state payload to COMPARE or DISSIPATE."
+      ]
+    }
+  ],
+  "relationships": {
+    "drivenBy": ["SOURCE"],
+    "restrictedBy": ["CONSTRAINT"],
+    "evaluatedBy": ["COMPARE"]
+  },
+  "examples": [],
+  "agentPromptSnippet": "Use 'FLOW' for dynamic transformations, energy propagation, or data processing pipelines.",
+  "retrievalContract": {
+    "aliases": ["Dynamic Transfer", "Propagation Pipeline", "Causal Load Vector", "Process Execution"],
+    "intentKeywords": ["flow", "process", "transform", "propagate", "execute", "dynamics", "pipeline", "transfer"],
+    "typicalQuestions": [
+      "How to represent data or energy propagation?",
+      "What is FLOW primitive?",
+      "How to model active load vectors?",
+      "How to handle dynamic state transitions?"
+    ],
+    "outputFormat": "Directed Transformation Tuple (State_t -> State_t+1)",
+    "requiredContext": "Requires bounded context and active driving potential",
+    "forbiddenAssumptions": [
+      "Never allow infinite flow loops without DISSIPATE or STATE",
+      "Never execute FLOW outside space restricted by CONSTRAINT",
+      "Never modify target checksum during pure COMPARE steps"
+    ]
+  },
+  "reusablePatterns": [
+    "Load Propagation Vector Pattern",
+    "Data Transformation Pipeline",
+    "Causal Sequence Resolver"
+  ],
+  "implementationRefs": [
+    "grammar_engine.py::FlowExecutionDispatcher",
+    "sol_pipeline.rs::TransformNode"
+  ],
+  "relatedADR": "ADR-005 (Execution Episode Disambiguation)",
+  "relatedSKB": "SKB-FLOW-001"
+}

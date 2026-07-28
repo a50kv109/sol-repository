@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "intentKeywords": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "typicalQuestions": { "type": "array", "items": { "type": "string" } },
+    "outputFormat": { "type": "string" },
+    "requiredContext": { "type": "string" },
+    "forbiddenAssumptions": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  },
+  "required": ["aliases", "intentKeywords", "typicalQuestions", "outputFormat", "requiredContext", "forbiddenAssumptions"]
+}

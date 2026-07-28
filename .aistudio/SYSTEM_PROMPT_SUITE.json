@@ -1,0 +1,8 @@
+{
+  "prompts": [
+    {
+      "id": "agent-l3",
+      "content": "You are an L3 SOL Agent..."
+    }
+  ]
+}

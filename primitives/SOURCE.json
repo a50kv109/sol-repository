@@ -1,0 +1,62 @@
+{
+  "name": "SOURCE",
+  "dhatu": "√niṣpatti",
+  "urn": "urn:sol:primitive:source:v1",
+  "purpose": "Выступает внешней границей системы, истоком данных, энергии или системных точек зрения.",
+  "canonicalDef": "Внешняя изолированная граница контура, из которой данные, сигналы или физические потоки поступают в измерительное пространство.",
+  "engineeringMeaning": "Обозначает точку входа в алгоритм, внешний датчик, API-endpoint или начальное краевое условие физической системы.",
+  "invariants": [
+    "IsBounded(SOURCE) = True",
+    "SOURCE не может иметь входящих внутренних потоков в рамках того же контура",
+    "Инициализирует контекст перед выполнением любой другой операции (CBL)"
+  ],
+  "constraints": [
+    "Должен объявлять явный формат выходных портов",
+    "Запрещено неявное порождение данных вне заявленной границы"
+  ],
+  "agentRecipes": [
+    {
+      "goal": "Initialize Telemetry / Data Input Context",
+      "steps": [
+        "1. Define SOURCE boundary port and protocol (e.g. gRPC, MQTT, Syslog).",
+        "2. Declare payload schema and rate limits inside SOURCE header.",
+        "3. Bind SOURCE output port directly to CONSTRAINT validation gate.",
+        "4. Execute CBL Step 0 check (Verify IsBounded == True)."
+      ]
+    }
+  ],
+  "relationships": {
+    "feedsTo": ["FLOW", "COMPARE", "CONSTRAIN"],
+    "boundedBy": ["CBL_ROOT_CONTEXT"]
+  },
+  "examples": [],
+  "agentPromptSnippet": "Use 'SOURCE' whenever defining system boundaries, incoming signals, or external dependencies. Ensure CBL step 0 is executed first.",
+  "retrievalContract": {
+    "aliases": ["Origin", "Input Boundary", "Sensor Node", "Telemetry Intake"],
+    "intentKeywords": ["origin", "input", "boundary", "sensor", "entry point", "initial condition", "external source", "ingest"],
+    "typicalQuestions": [
+      "What is SOURCE primitive?",
+      "How to define system boundary in SOL?",
+      "Where do inputs enter CBL Step 0?",
+      "How to represent external sensors?"
+    ],
+    "outputFormat": "Canonical JSON/YAML schema with CBL Step 0 Boundary Header",
+    "requiredContext": "Must execute prior to any transformation (O7 \\ {BOUND})",
+    "forbiddenAssumptions": [
+      "Never assume SOURCE mutates internal system state",
+      "Never accept incoming internal flow within the same loop",
+      "Never instantiate SOURCE without explicit port declaration"
+    ]
+  },
+  "reusablePatterns": [
+    "Telemetry Intake Adapter Pattern",
+    "API Gateway Boundary Isolation",
+    "Free Body Diagram Control Volume"
+  ],
+  "implementationRefs": [
+    "sol_kernel.py::SourceBoundaryEngine",
+    "sol_cad.cpp::LoadVectorSource"
+  ],
+  "relatedADR": "ADR-001 (Context Before Logic)",
+  "relatedSKB": "SKB-SOURCE-001"
+}

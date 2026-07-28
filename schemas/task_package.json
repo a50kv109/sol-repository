@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^TASK-[A-Z]+-[A-Z0-9]+-[0-9]+$" },
+    "title": { "type": "string" },
+    "domain": { "type": "string" },
+    "goal": { "type": "string" },
+    "requiredPrimitives": { "type": "array", "items": { "type": "string", "enum": ["SOURCE", "CONSTRAINT", "FLOW", "COMPARE", "STATE", "DISSIPATE"] }, "minItems": 1 },
+    "executionOrder": { "type": "string" },
+    "inputPayload": { "type": "string" },
+    "outputSchema": { "type": "string" },
+    "recipe": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  },
+  "required": ["id", "title", "domain", "goal", "requiredPrimitives", "executionOrder", "inputPayload", "outputSchema", "recipe"]
+}

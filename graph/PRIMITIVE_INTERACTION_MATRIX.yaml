@@ -1,0 +1,5 @@
+matrix:
+  SOURCE:
+    can_flow_to: [CONSTRAINT, FLOW]
+  FLOW:
+    can_flow_to: [COMPARE, DISSIPATE, STATE]

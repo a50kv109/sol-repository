@@ -1,0 +1,16 @@
+{
+  "repository": "SOL-Repository",
+  "version": "1.0.0",
+  "status": "CANONICAL",
+  "entryPoint": "docs/03_AI_AGENT_README.md",
+  "description": "Agent-readable knowledge base of engineering primitives and reusable construction blocks.",
+  "directories": {
+    "docs": "Human-readable architecture and onboarding documentation",
+    "primitives": "SOL Basis O7 canonical primitive packages",
+    "tasks": "Composite engineering scenarios",
+    "skb": "Structured Knowledge Blocks",
+    "adr": "Architectural Decision Records",
+    "tests": "AAT Benchmark Suite",
+    "schemas": "JSON Schemas for machine contracts"
+  }
+}

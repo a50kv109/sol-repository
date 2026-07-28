@@ -1,0 +1,61 @@
+{
+  "name": "DISSIPATE",
+  "dhatu": "√kṣaya",
+  "urn": "urn:sol:primitive:dissipate:v1",
+  "purpose": "Принудительно сбрасывает избыточный шум, паразитное тепло, энтропию или когнитивную перегрузку.",
+  "canonicalDef": "Активное удаление избыточной энергии, памяти или перегрузки внимания для сохранения равновесия.",
+  "engineeringMeaning": "Очистка кэша, гидравлический сброс давления, отвод тепла через радиатор или сброс контекста LLM (<op:reset_cognitive>).",
+  "invariants": [
+    "Thermodynamic Second Law (System Noise Reduction)",
+    "Prevents Attention Collapse & Memory Leak",
+    "Maintains System Equilibrium"
+  ],
+  "constraints": [
+    "Должен быть вызван при превышении порога C_load >= 1.0"
+  ],
+  "agentRecipes": [
+    {
+      "goal": "Flush Excess Entropy & Reset Context Buffer",
+      "steps": [
+        "1. Monitor cognitive load or thermal debt metric (C_load).",
+        "2. Trigger DISSIPATE when C_load >= 1.0 or memory usage > threshold.",
+        "3. Flush transient context registers / execute cache GC.",
+        "4. Emit Released Waste metric and restore system equilibrium."
+      ]
+    }
+  ],
+  "relationships": {
+    "relieves": ["FLOW", "CONSTRAINT"],
+    "prevents": ["ERR_SYSTEM_COLLAPSE"]
+  },
+  "examples": [],
+  "agentPromptSnippet": "Invoke 'DISSIPATE' whenever system noise, thermal load, or cognitive context exceeds safe operating thresholds.",
+  "retrievalContract": {
+    "aliases": ["Entropy Sink", "Noise Dumping", "Context Reset", "Thermal/Cognitive Discharge"],
+    "intentKeywords": ["dissipate", "reset", "clear", "flush", "entropy", "noise", "overload", "drain", "cooling"],
+    "typicalQuestions": [
+      "How to prevent LLM attention collapse?",
+      "What is DISSIPATE primitive?",
+      "How to manage thermal or cognitive debt?",
+      "When should context reset be invoked?"
+    ],
+    "outputFormat": "Stabilized System State + Released Waste Metric Tuple",
+    "requiredContext": "Invoked when C_load >= 1.0 or resource usage exceeds safety threshold",
+    "forbiddenAssumptions": [
+      "Never ignore accumulated entropy during prolonged TRANSFORM pipelines",
+      "Never treat DISSIPATE as a destructive fault (it is a stabilizing valve)",
+      "Never execute DISSIPATE without recording released waste metrics"
+    ]
+  },
+  "reusablePatterns": [
+    "LLM Cognitive Reset Guard (<op:reset_cognitive>)",
+    "Cache Flushing & Garbage Collection Pattern",
+    "Hydraulic Pressure Relief Valve"
+  ],
+  "implementationRefs": [
+    "kernel_service.py::ResetCognitiveContext",
+    "sol_thermo.cpp::HeatDissipationSink"
+  ],
+  "relatedADR": "ADR-002 (ABAS Analyzer Selection)",
+  "relatedSKB": "SKB-DISSIPATE-001"
+}
